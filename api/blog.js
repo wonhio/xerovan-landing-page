@@ -82,14 +82,14 @@ const TOPIC_INTRO = {
 
 // Legal documents: same Google Sheet the site used for its footer modal (columns: Title, Content).
 const LEGAL_SHEET = process.env.LEGAL_SHEET_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTmXKE-ZqjHlT6Vw8NnS4qKxX8zC77y3tGWVk1HZeFyupirEUfRb8nGTsI3-_d1pcLrWHuxMm8UiHUO/pub?gid=1700406003&single=true&output=csv';
-const LEGAL_DOCS = { terms: 'terms', privacy: 'privacy', refund: 'refund', 'data-deletion': 'deletion', compliance: 'compliance' }; // url slug → keyword in sheet title
+const LEGAL_DOCS = { terms: 'terms', privacy: 'privacy', refund: 'refund', 'data-deletion': 'deletion' }; // url slug → keyword in sheet title
 const LEGAL_NAMES = {
-  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'data-deletion': 'User Data Deletion', compliance: 'Compliance', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
-  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'data-deletion': '사용자 데이터 삭제', compliance: '컴플라이언스', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
-  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'data-deletion': 'ユーザーデータの削除', compliance: 'コンプライアンス', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
-  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'data-deletion': 'Eliminación de datos del usuario', compliance: 'Cumplimiento normativo', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
-  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'data-deletion': 'حذف بيانات المستخدم', compliance: 'الامتثال', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
-  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'data-deletion': 'Exclusão de dados do usuário', compliance: 'Conformidade', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
+  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'data-deletion': 'User Data Deletion', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
+  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'data-deletion': '사용자 데이터 삭제', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
+  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'data-deletion': 'ユーザーデータの削除', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
+  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'data-deletion': 'Eliminación de datos del usuario', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
+  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'data-deletion': 'حذف بيانات المستخدم', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
+  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'data-deletion': 'Exclusão de dados do usuário', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
 };
 
 function parseCSV(text) {
