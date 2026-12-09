@@ -82,14 +82,14 @@ const TOPIC_INTRO = {
 
 // Legal documents: same Google Sheet the site used for its footer modal (columns: Title, Content).
 const LEGAL_SHEET = process.env.LEGAL_SHEET_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTmXKE-ZqjHlT6Vw8NnS4qKxX8zC77y3tGWVk1HZeFyupirEUfRb8nGTsI3-_d1pcLrWHuxMm8UiHUO/pub?gid=1700406003&single=true&output=csv';
-const LEGAL_DOCS = { terms: 'terms', privacy: 'privacy', refund: 'refund', 'risk-disclosure': 'risk', compliance: 'compliance' }; // url slug → keyword in sheet title
+const LEGAL_DOCS = { terms: 'terms', privacy: 'privacy', refund: 'refund', 'data-deletion': 'deletion', compliance: 'compliance' }; // url slug → keyword in sheet title
 const LEGAL_NAMES = {
-  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'risk-disclosure': 'Risk Disclosure', compliance: 'Compliance', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
-  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'risk-disclosure': '위험 고지', compliance: '컴플라이언스', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
-  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'risk-disclosure': 'リスク開示', compliance: 'コンプライアンス', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
-  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'risk-disclosure': 'Divulgación de riesgos', compliance: 'Cumplimiento normativo', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
-  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'risk-disclosure': 'الإفصاح عن المخاطر', compliance: 'الامتثال', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
-  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'risk-disclosure': 'Divulgação de riscos', compliance: 'Conformidade', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
+  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'data-deletion': 'User Data Deletion', compliance: 'Compliance', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
+  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'data-deletion': '사용자 데이터 삭제', compliance: '컴플라이언스', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
+  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'data-deletion': 'ユーザーデータの削除', compliance: 'コンプライアンス', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
+  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'data-deletion': 'Eliminación de datos del usuario', compliance: 'Cumplimiento normativo', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
+  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'data-deletion': 'حذف بيانات المستخدم', compliance: 'الامتثال', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
+  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'data-deletion': 'Exclusão de dados do usuário', compliance: 'Conformidade', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
 };
 
 function parseCSV(text) {
@@ -116,6 +116,8 @@ function isPlaceholderDoc(title, content) {
 
 // Confirmed values for the sheet's bracketed fields. Safe to keep once the sheet itself is corrected.
 const CONTACT_EMAIL = 'hello@xerovan.com';
+const BUILTIN_LEGAL = require('./_legal_docs.js');
+const BUILTIN_TITLES = { privacy: 'Privacy Policy', 'data-deletion': 'User Data Deletion' };
 const LEGAL_ENTITY = 'MARU EVENT TOURISM LLC';
 const LEGAL_ADDRESS = 'Prime Business Centre Tower B Unit 12B05, JVC, Dubai, UAE';
 const LEGAL_FILL = {
@@ -136,6 +138,7 @@ async function legalDocs() {
   for (const [slug, kw] of Object.entries(LEGAL_DOCS)) {
     const row = rows.find((x) => (x[0] || '').toLowerCase().includes(kw));
     if (row && !isPlaceholderDoc(row[0], row[1])) docs[slug] = { title: row[0].trim(), content: fillLegal(row[1].trim()) };
+    else if (slug === 'privacy' || slug === 'data-deletion') docs[slug] = { title: BUILTIN_TITLES[slug], content: fillLegal(BUILTIN_LEGAL[slug === 'privacy' ? 'PRIVACY' : 'DATA_DELETION']) };
   }
   legalCache = { at: Date.now(), docs };
   return docs;
@@ -1163,11 +1166,13 @@ module.exports = async (req, res) => {
 
   if (q.legal) {
     const slug2 = String(q.legal).toLowerCase();
+    if (slug2 === 'risk-disclosure') { res.statusCode = 301; res.setHeader('Location', `/${lang}/legal/data-deletion`); return res.end(); }
     if (!LEGAL_DOCS[slug2]) {
       return send(404, layout({ lang, title: `${t.notFound} | Xerovan`, description: t.notFoundText, canonical: `${SITE}/${lang}/`, body: messageView(lang, t.notFound, t.notFoundText), noindex: true }));
     }
     let doc = null;
     try { doc = (await legalDocs())[slug2] || null; } catch (e) { console.error('[legal]', e.message); }
+    if (!doc && BUILTIN_TITLES[slug2]) doc = { title: BUILTIN_TITLES[slug2], content: fillLegal(BUILTIN_LEGAL[slug2 === 'privacy' ? 'PRIVACY' : 'DATA_DELETION']) };
     const N = LEGAL_NAMES[lang];
     const title = `${doc && lang === 'en' ? doc.title : N[slug2]} | Xerovan`;
     return send(200, layout({
