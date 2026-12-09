@@ -38,9 +38,9 @@ VERCEL_ANALYTICS = '''  <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
 '''
 
-LEGAL_SLUGS = ["terms", "privacy", "refund", "risk-disclosure", "compliance"]
-LEGAL_NAMES_EN = ["Terms & Conditions", "Privacy Policy", "Refund Policy", "Risk Disclosure", "Compliance"]
-LEGAL_NAMES_KR = ["이용약관", "개인정보 처리방침", "환불 정책", "위험 고지", "컴플라이언스"]
+LEGAL_SLUGS = ["terms", "privacy", "refund", "data-deletion", "compliance"]
+LEGAL_NAMES_EN = ["Terms & Conditions", "Privacy Policy", "Refund Policy", "User Data Deletion", "Compliance"]
+LEGAL_NAMES_KR = ["이용약관", "개인정보 처리방침", "환불 정책", "사용자 데이터 삭제", "컴플라이언스"]
 LATEST = {
     "en": ("Blog", "Guides and updates from the Xerovan team.", "View all posts"),
     "kr": ("블로그", "Xerovan 팀이 전하는 가이드와 소식.", "전체 글 보기"),
