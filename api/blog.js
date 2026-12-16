@@ -82,14 +82,17 @@ const TOPIC_INTRO = {
 
 // Legal documents: same Google Sheet the site used for its footer modal (columns: Title, Content).
 const LEGAL_SHEET = process.env.LEGAL_SHEET_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTmXKE-ZqjHlT6Vw8NnS4qKxX8zC77y3tGWVk1HZeFyupirEUfRb8nGTsI3-_d1pcLrWHuxMm8UiHUO/pub?gid=1700406003&single=true&output=csv';
-const LEGAL_DOCS = { terms: 'terms', privacy: 'privacy', refund: 'refund', 'data-deletion': 'deletion' }; // url slug → keyword in sheet title
+const LEGAL_DOCS = {
+  terms: 'terms', privacy: 'privacy', refund: 'refund', 'data-deletion': 'deletion',
+  'e-sign-consent': 'e-sign consent', prohibitions: 'prohibitions',
+}; // url slug → keyword in sheet title
 const LEGAL_NAMES = {
-  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'data-deletion': 'User Data Deletion', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
-  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'data-deletion': '사용자 데이터 삭제', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
-  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'data-deletion': 'ユーザーデータの削除', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
-  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'data-deletion': 'Eliminación de datos del usuario', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
-  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'data-deletion': 'حذف بيانات المستخدم', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
-  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'data-deletion': 'Exclusão de dados do usuário', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
+  en: { terms: 'Terms & Conditions', privacy: 'Privacy Policy', refund: 'Refund Policy', 'data-deletion': 'User Data Deletion', 'e-sign-consent': 'E-Sign Consent', prohibitions: 'Prohibitions', legal: 'Legal', note: '', soon: 'This document will be published soon.' },
+  kr: { terms: '이용약관', privacy: '개인정보 처리방침', refund: '환불 정책', 'data-deletion': '사용자 데이터 삭제', 'e-sign-consent': '전자서명 동의', prohibitions: '금지 사항', legal: '법적 고지', note: '이 문서는 영어 원문으로 제공됩니다.', soon: '이 문서는 곧 게시됩니다.' },
+  ja: { terms: '利用規約', privacy: 'プライバシーポリシー', refund: '返金ポリシー', 'data-deletion': 'ユーザーデータの削除', 'e-sign-consent': '電子署名同意', prohibitions: '禁止事項', legal: '法的情報', note: '本書は英語の原文で提供されています。', soon: 'この文書は近日公開予定です。' },
+  es: { terms: 'Términos y condiciones', privacy: 'Política de privacidad', refund: 'Política de reembolso', 'data-deletion': 'Eliminación de datos del usuario', 'e-sign-consent': 'Consentimiento de firma electrónica', prohibitions: 'Prohibiciones', legal: 'Legal', note: 'Este documento se ofrece en su versión original en inglés.', soon: 'Este documento se publicará pronto.' },
+  ar: { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', refund: 'سياسة الاسترداد', 'data-deletion': 'حذف بيانات المستخدم', 'e-sign-consent': 'الموافقة على التوقيع الإلكتروني', prohibitions: 'المحظورات', legal: 'قانوني', note: 'يُقدَّم هذا المستند بنسخته الإنجليزية الأصلية.', soon: 'سيُنشر هذا المستند قريبًا.' },
+  pt: { terms: 'Termos e condições', privacy: 'Política de privacidade', refund: 'Política de reembolso', 'data-deletion': 'Exclusão de dados do usuário', 'e-sign-consent': 'Consentimento de assinatura eletrônica', prohibitions: 'Proibições', legal: 'Jurídico', note: 'Este documento é fornecido na versão original em inglês.', soon: 'Este documento será publicado em breve.' },
 };
 
 function parseCSV(text) {
@@ -117,7 +120,17 @@ function isPlaceholderDoc(title, content) {
 // Confirmed values for the sheet's bracketed fields. Safe to keep once the sheet itself is corrected.
 const CONTACT_EMAIL = 'hello@xerovan.com';
 const BUILTIN_LEGAL = require('./_legal_docs.js');
-const BUILTIN_TITLES = { privacy: 'Privacy Policy', 'data-deletion': 'User Data Deletion' };
+const COMPLIANCE_LEGAL = require('./_compliance_docs.js');
+const BUILTIN_TITLES = {
+  privacy: 'Privacy Policy', 'data-deletion': 'User Data Deletion',
+  'e-sign-consent': 'E-Sign & Electronic Communications Notice', prohibitions: 'Xerovan Prohibitions List',
+};
+const builtinLegal = (slug) => ({
+  privacy: BUILTIN_LEGAL.PRIVACY,
+  'data-deletion': BUILTIN_LEGAL.DATA_DELETION,
+  'e-sign-consent': COMPLIANCE_LEGAL.E_SIGN_CONSENT,
+  prohibitions: COMPLIANCE_LEGAL.PROHIBITIONS,
+})[slug];
 const LEGAL_ENTITY = 'MARU EVENT TOURISM LLC';
 const LEGAL_ADDRESS = 'Prime Business Centre Tower B Unit 12B05, JVC, Dubai, UAE';
 const LEGAL_FILL = {
@@ -136,9 +149,13 @@ async function legalDocs() {
   const rows = parseCSV(await r.text()); rows.shift();
   const docs = {};
   for (const [slug, kw] of Object.entries(LEGAL_DOCS)) {
+    if (slug === 'e-sign-consent' || slug === 'prohibitions') {
+      docs[slug] = { title: BUILTIN_TITLES[slug], content: builtinLegal(slug) };
+      continue;
+    }
     const row = rows.find((x) => (x[0] || '').toLowerCase().includes(kw));
     if (row && !isPlaceholderDoc(row[0], row[1])) docs[slug] = { title: row[0].trim(), content: fillLegal(row[1].trim()) };
-    else if (slug === 'privacy' || slug === 'data-deletion') docs[slug] = { title: BUILTIN_TITLES[slug], content: fillLegal(BUILTIN_LEGAL[slug === 'privacy' ? 'PRIVACY' : 'DATA_DELETION']) };
+    else if (BUILTIN_TITLES[slug]) docs[slug] = { title: BUILTIN_TITLES[slug], content: fillLegal(builtinLegal(slug)) };
   }
   legalCache = { at: Date.now(), docs };
   return docs;
@@ -905,7 +922,14 @@ function factsView(lang) {
 function legalView(lang, doc, slug) {
   const N = LEGAL_NAMES[lang], t = T[lang];
   const name = doc ? (lang === 'en' ? doc.title : N[slug]) : N[slug];
-  const paras = doc ? doc.content.split(/\n{2,}/).map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('') : `<p>${esc(N.soon)}</p>`;
+  const paras = doc ? doc.content.split(/\n{2,}/).map((paragraph) => {
+    let html = esc(paragraph).replace(/\n/g, '<br>');
+    if (slug === 'e-sign-consent') {
+      html = html.replaceAll(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`);
+      html = html.replace(/clicking\s+here/, 'clicking <a href="https://get.adobe.com/reader/" target="_blank" rel="noopener noreferrer">here</a>');
+    }
+    return `<p>${html}</p>`;
+  }).join('') : `<p>${esc(N.soon)}</p>`;
   const other = Object.keys(LEGAL_DOCS).filter((k) => k !== slug)
     .map((k) => `<a class="chip" href="/${lang}/legal/${k}">${esc(N[k])}</a>`).join('');
   return `
@@ -1172,7 +1196,7 @@ module.exports = async (req, res) => {
     }
     let doc = null;
     try { doc = (await legalDocs())[slug2] || null; } catch (e) { console.error('[legal]', e.message); }
-    if (!doc && BUILTIN_TITLES[slug2]) doc = { title: BUILTIN_TITLES[slug2], content: fillLegal(BUILTIN_LEGAL[slug2 === 'privacy' ? 'PRIVACY' : 'DATA_DELETION']) };
+    if (!doc && BUILTIN_TITLES[slug2]) doc = { title: BUILTIN_TITLES[slug2], content: fillLegal(builtinLegal(slug2)) };
     const N = LEGAL_NAMES[lang];
     const title = `${doc && lang === 'en' ? doc.title : N[slug2]} | Xerovan`;
     return send(200, layout({
